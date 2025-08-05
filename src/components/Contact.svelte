@@ -61,7 +61,7 @@
                 <div class="window-content-inner others-content">
                     <p>I'm also available in:</p>
                     <div class="social-links-container">
-                        <a href="https://www.linkedin.com/in/athaillah-dea-arkananta-556b7928a/" target="_blank"><img src="/images/linkedin.png" alt="LinkedIn"></a>
+                        <a href="https://www.linkedin.com/in/athaillah-dea-arkananta/" target="_blank"><img src="/images/linkedin.png" alt="LinkedIn"></a>
                     </div>
                 </div>
             </div>

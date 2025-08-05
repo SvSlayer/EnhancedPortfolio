@@ -1,7 +1,7 @@
 <div class="portfolio-content">
     <div class="portfolio-grid">
         <div class="project-card-container">
-            <a href="https://arxiv-kappa.vercel.app/" target="_blank" class="project-card">
+            <a href="https://pdf-scraper-app.vercel.app/" target="_blank" class="project-card">
                 <div class="project-title-bar">
                     <span>ArXiv Paper Finder</span>
                     <div class="project-controls"><button>_</button><button>▢</button><button>X</button></div>
@@ -12,8 +12,8 @@
             </a>
             <div class="project-description">
                 <p>
-                    The Arxiv Papers Finder is a user-friendly web application designed to streamline the process of searching
-                    for and downloading research papers from the arXiv.org preprint server.
+                    A web application that streamlines searching for research papers across multiple sources,
+                     including arXiv.org and Semantic Scholar, allowing users to bulk-download selected results into a single ZIP archive.
                 </p>
             </div>
         </div>
