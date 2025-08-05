@@ -10,15 +10,21 @@
   let captchaContainer: HTMLDivElement;
 
   onMount(() => {
-    // Memeriksa apakah grecaptcha sudah siap dan merender widget
     if (grecaptcha && grecaptcha.render) {
       grecaptcha.render(captchaContainer, {
-        'sitekey' : '6LeON3QrAAAAAIoqpbDCxej1RjutKNpdKEXSgUqC' // Sitekey Anda
+        'sitekey' : '6LeON3QrAAAAAIoqpbDCxej1RjutKNpdKEXSgUqC'
       });
     }
   });
 
   function handleFormSubmit() {
+    // LANGKAH 1: Validasi reCAPTCHA
+    const captchaResponse = grecaptcha.getResponse();
+    if (captchaResponse.length === 0) {
+        alert("Please complete the reCAPTCHA before sending.");
+        return; // Hentikan fungsi jika captcha kosong
+    }
+
     isSending = true;
     buttonText = 'SENDING...';
 
@@ -30,10 +36,9 @@
             .then(() => {
                 buttonText = 'SENT! :D';
                 form.reset();
-                grecaptcha.reset(); // Reset captcha setelah berhasil
+                grecaptcha.reset(); 
             }, (err: any) => {
                 buttonText = 'ERROR :(';
-                // Memberikan pesan error yang lebih spesifik
                 alert(`Failed to send email. Error ${err.status}: ${err.text}`);
             }).finally(() => {
                 setTimeout(() => {
