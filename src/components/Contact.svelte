@@ -1,9 +1,22 @@
 <script lang="ts">
+  import { onMount } from 'svelte';
+
   const emailjs = (window as any).emailjs;
+  const grecaptcha = (window as any).grecaptcha;
 
   let form: HTMLFormElement;
   let isSending = false;
   let buttonText = "SEND!!!";
+  let captchaContainer: HTMLDivElement;
+
+  onMount(() => {
+    // Memeriksa apakah grecaptcha sudah siap dan merender widget
+    if (grecaptcha && grecaptcha.render) {
+      grecaptcha.render(captchaContainer, {
+        'sitekey' : '6LeON3QrAAAAAIoqpbDCxej1RjutKNpdKEXSgUqC' // Sitekey Anda
+      });
+    }
+  });
 
   function handleFormSubmit() {
     isSending = true;
@@ -12,14 +25,16 @@
     if (emailjs) {
         const serviceID = 'service_kmqa3uq';
         const templateID = 'template_g6xhi9h';
-
+        
         emailjs.sendForm(serviceID, templateID, form)
             .then(() => {
                 buttonText = 'SENT! :D';
                 form.reset();
+                grecaptcha.reset(); // Reset captcha setelah berhasil
             }, (err: any) => {
                 buttonText = 'ERROR :(';
-                alert(JSON.stringify(err));
+                // Memberikan pesan error yang lebih spesifik
+                alert(`Failed to send email. Error ${err.status}: ${err.text}`);
             }).finally(() => {
                 setTimeout(() => {
                     isSending = false;
@@ -44,7 +59,7 @@
                 </div>
                 <div class="window-content-inner chat-content">
                     <div class="chat-bubble received">
-                        <img src="/images/Blank-Profile.png" alt="guest" class="chat-avatar">
+                         <img src="/images/Blank-Profile.png" alt="guest" class="chat-avatar">
                         <span>How can I reach you out?</span>
                     </div>
                     <div class="chat-bubble sent">
@@ -70,29 +85,29 @@
             <div class="contact-sub-window email-form-window">
                 <div class="window-title-bar">
                     <span>Email</span>
-                    <div class="controls"><button>_</button><button>▢</button><button>X</button></div>
+                     <div class="controls"><button>_</button><button>▢</button><button>X</button></div>
                 </div>
                 <div class="window-content-inner">
                     <form bind:this={form} on:submit|preventDefault={handleFormSubmit} class="email-form">
                         <img src="/images/globe.png" alt="globe icon" class="form-icon">
-                        
+                         
                         <label for="name">Name</label>
                         <input type="text" id="name" name="name" class="retro-input" placeholder="Your Name here!" required>
                         
-                        <label for="email">Email</label>
+                         <label for="email">Email</label>
                         <input type="email" id="email" name="email" class="retro-input" placeholder="Your Email here!" required>
 
                         <label for="message">Message</label>
-                        <textarea id="message" name="message" class="retro-input" placeholder="Your Message here!" rows="3" required></textarea>
+                         <textarea id="message" name="message" class="retro-input" placeholder="Your Message here!" rows="3" required></textarea>
                         
-                        <div class="g-recaptcha" data-sitekey="6LeON3QrAAAAAIoqpbDCxej1RjutKNpdKEXSgUqC" style="margin: 10px auto;"></div>
+                        <div bind:this={captchaContainer} style="margin: 10px auto;"></div>
 
                         <button type="submit" class="send-button" disabled={isSending}>
-                            {buttonText}
+                             {buttonText}
                         </button>
                     </form>
                 </div>
             </div>
-        </div>
+         </div>
     </div>
 </div>
